@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_home"
+        android:title="Home" />
+
+    <item
+        android:id="@+id/nav_artikel"
+        android:icon="@drawable/ic_article"
+        android:title="Artikel" />
+
+    <item
+        android:id="@+id/nav_kalender"
+        android:icon="@drawable/ic_calendar_today"
+        android:title="Kalender" />
+
+    <item
+        android:id="@+id/nav_profil"
+        android:icon="@drawable/ic_profile"
+        android:title="Profil" />
+
+</menu>

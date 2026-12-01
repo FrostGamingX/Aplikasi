@@ -1,0 +1,65 @@
+rules_version = '2';
+
+// Firestore Security Rules untuk aplikasi BeHealthy
+// Salin file ini ke: Firebase Console > Firestore Database > Rules > Publish
+//
+// Semua collection hanya bisa diakses oleh user yang sudah login (Firebase Auth)
+// dan HANYA untuk data miliknya sendiri (dibatasi oleh field userId).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // ---------- Profil user ----------
+    match /users/{userId} {
+      allow read:   if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId);
+      allow delete: if isOwner(userId);
+
+      // Riwayat chat dengan dokter AI
+      match /chat_history/{chatId}/messages/{messageId} {
+        allow read:   if isOwner(userId);
+        allow create: if isOwner(userId);
+        allow update: if isOwner(userId);
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // ---------- Booking cek kesehatan ----------
+    match /bookings/{bookingId} {
+      allow read:   if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // ---------- Daftar rumah sakit dan puskesmas dari admin web ----------
+    // Pengguna login dapat membaca pilihan lokasi booking, tetapi hanya server
+    // tepercaya (Firebase Admin SDK) yang boleh menulis koleksi ini.
+    match /hospitals/{hospitalId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    // ---------- Hasil cek kesehatan (BMI) ----------
+    match /health_checks/{checkId} {
+      allow read:   if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Koleksi lain (jika ada) ditolak secara default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

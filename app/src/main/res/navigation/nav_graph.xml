@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- 1. Login Fragment (halaman awal jika belum login) -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.behealthy.ui.auth.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+
+        <!-- Dari Login ke Register -->
+        <action
+            android:id="@+id/action_login_to_register"
+            app:destination="@id/registerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+
+        <!-- Dari Login ke Home (setelah login berhasil) -->
+        <action
+            android:id="@+id/action_login_to_home"
+            app:destination="@id/nav_home"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+
+    </fragment>
+
+    <!-- 2. Register Fragment -->
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.behealthy.ui.auth.RegisterFragment"
+        android:label="Register"
+        tools:layout="@layout/fragment_register">
+
+        <!-- Dari Register kembali ke Login -->
+        <action
+            android:id="@+id/action_register_to_login"
+            app:destination="@id/loginFragment"
+            app:enterAnim="@anim/slide_in_left"
+            app:exitAnim="@anim/slide_out_right"
+            app:popEnterAnim="@anim/slide_in_right"
+            app:popExitAnim="@anim/slide_out_left" />
+
+        <!-- Dari Register ke OTP (setelah OTP dikirim ke email) -->
+        <action
+            android:id="@+id/action_register_to_otp"
+            app:destination="@id/otpVerificationFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right">
+            <argument android:name="email" app:argType="string" />
+            <argument android:name="password" app:argType="string" />
+            <argument android:name="nama" app:argType="string" />
+        </action>
+
+        <!-- Dari Register ke Home (setelah registrasi berhasil) -->
+        <action
+            android:id="@+id/action_register_to_home"
+            app:destination="@id/nav_home"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+
+    </fragment>
+
+    <!-- Halaman verifikasi OTP email -->
+    <fragment
+        android:id="@+id/otpVerificationFragment"
+        android:name="com.example.behealthy.ui.auth.OtpVerificationFragment"
+        android:label="Verifikasi Email"
+        tools:layout="@layout/fragment_otp_verification">
+
+        <argument android:name="email" app:argType="string" />
+        <argument android:name="password" app:argType="string" />
+        <argument android:name="nama" app:argType="string" />
+
+        <!-- Dari OTP ke Home (setelah verifikasi berhasil) -->
+        <action
+            android:id="@+id/action_otp_to_home"
+            app:destination="@id/nav_home"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <!-- 3. Home Fragment (Dashboard utama setelah login/register) -->
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.example.behealthy.ui.home.HomeFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_home">
+
+        <!-- Action ke halaman-halaman lain -->
+        <action
+            android:id="@+id/action_home_to_cekKesehatan"
+            app:destination="@id/cekKesehatanFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+
+        <action
+            android:id="@+id/action_home_to_booking"
+            app:destination="@id/bookingFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+
+        <action
+            android:id="@+id/action_home_to_histori"
+            app:destination="@id/historiFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+
+        <action
+            android:id="@+id/action_home_to_konsultasiList"
+            app:destination="@id/konsultasiListFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+
+    </fragment>
+
+    <!-- 4. Halaman Cek Kesehatan -->
+    <fragment
+        android:id="@+id/cekKesehatanFragment"
+        android:name="com.example.behealthy.ui.cekkesehatan.CekKesehatanFragment"
+        android:label="Cek Kesehatan"
+        tools:layout="@layout/fragment_cek_kesehatan" />
+
+    <!-- 5. Halaman Booking -->
+    <fragment
+        android:id="@+id/bookingFragment"
+        android:name="com.example.behealthy.ui.booking.BookingFragment"
+        android:label="Booking"
+        tools:layout="@layout/fragment_booking">
+        
+        <!-- Action dari Booking ke Histori -->
+        <action
+            android:id="@+id/action_booking_to_histori"
+            app:destination="@id/historiFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        
+        <!-- Action dari Booking ke Home -->
+        <action
+            android:id="@+id/action_booking_to_home"
+            app:destination="@id/nav_home"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+
+        <!-- Action dari Booking ke Struk (setelah bayar berhasil) -->
+        <action
+            android:id="@+id/actionBookingFragmentToStrukFragment"
+            app:destination="@id/strukFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right">
+            <argument android:name="bookingId" app:argType="string" />
+        </action>
+
+    </fragment>
+
+    <!-- 6. Halaman Histori -->
+    <fragment
+        android:id="@+id/historiFragment"
+        android:name="com.example.behealthy.ui.histori.HistoriFragment"
+        android:label="Histori"
+        tools:layout="@layout/fragment_histori">
+        
+        <action
+            android:id="@+id/actionHistoriFragmentToStrukFragment"
+            app:destination="@id/strukFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right">
+            <argument
+                android:name="bookingId"
+                app:argType="string" />
+        </action>
+
+    </fragment>
+
+    <!-- 7. Halaman Artikel -->
+    <fragment
+        android:id="@+id/nav_artikel"
+        android:name="com.example.behealthy.ui.artikel.ArtikelFragment"
+        android:label="Artikel"
+        tools:layout="@layout/fragment_artikel" />
+
+    <!-- 8. Halaman Kalender (Calendar with booking dates) -->
+    <fragment
+        android:id="@+id/nav_kalender"
+        android:name="com.example.behealthy.ui.kalender.KalenderFragment"
+        android:label="Kalender"
+        tools:layout="@layout/fragment_kalender" />
+
+    <!-- 9. Halaman Profil (User Profile) -->
+    <fragment
+        android:id="@+id/nav_profil"
+        android:name="com.example.behealthy.ui.profil.ProfilFragment"
+        android:label="Profil"
+        tools:layout="@layout/fragment_profil">
+        
+        <!-- Action dari Profil ke Login (setelah logout) -->
+        <action
+            android:id="@+id/action_profil_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+
+    <!-- Struk Digital Fragment (halaman struk setelah pembayaran) -->
+    <fragment
+        android:id="@+id/strukFragment"
+        android:name="com.example.behealthy.ui.booking.StrukFragment"
+        android:label="Struk Digital"
+        tools:layout="@layout/fragment_struk">
+        
+        <argument
+            android:name="bookingId"
+            app:argType="string"
+            android:defaultValue="unknown"
+            app:nullable="true" />
+
+        <!-- Action dari Struk ke Home -->
+        <action
+            android:id="@+id/action_struk_to_home"
+            app:destination="@id/nav_home"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+
+    </fragment>
+
+    <!-- Halaman daftar konsultasi (list dokter) -->
+    <fragment
+        android:id="@+id/konsultasiListFragment"
+        android:name="com.example.behealthy.ui.konsultasi.KonsultasiListFragment"
+        android:label="Konsultasi"
+        tools:layout="@layout/fragment_konsultasi_list" >
+
+        <!-- Action ke halaman chat individu -->
+        <action
+            android:id="@+id/action_konsultasiList_to_konsultasiChat"
+            app:destination="@id/konsultasiChatFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <!-- Halaman chat dengan dokter tertentu -->
+    <fragment
+        android:id="@+id/konsultasiChatFragment"
+        android:name="com.example.behealthy.ui.konsultasi.KonsultasiChatFragment"
+        android:label="Chat dengan Dokter"
+        tools:layout="@layout/fragment_konsultasi_chat" />
+
+</navigation>

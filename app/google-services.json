@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "571660321045",
+    "project_id": "behealthy-6ee8c",
+    "storage_bucket": "behealthy-6ee8c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:571660321045:android:50cd1616a5069c609ee91c",
+        "android_client_info": {
+          "package_name": "com.example.behealthy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDB0bO4xZ0FvofhqgxIW6Z3yGbzBuVQ3iw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
